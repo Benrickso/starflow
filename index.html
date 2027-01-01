@@ -11,730 +11,1015 @@
 
 <style>
 :root {
-    --bg: #090a10;
-    --card: #171721;
-    --card2: #22202e;
-    --text: #f5f2fa;
-    --muted: #a7a1b5;
-    --accent: #c5b4eb;
-    --border: #ffffff12;
+  --bg:#090a10;
+  --card:#171721;
+  --card2:#22202e;
+  --text:#f5f2fa;
+  --muted:#a7a1b5;
+  --accent:#c5b4eb;
+  --border:#ffffff12;
+  --danger:#e58b98;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    min-height: 100vh;
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% -20%,#353044 0%,transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
 }
 
-button {
-    font: inherit;
-}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
 
 .app {
-    width: 100%;
-    max-width: 1300px;
-    margin: auto;
-    padding: 24px 18px 110px;
+  max-width:1250px;
+  margin:auto;
+  padding:22px 24px 110px;
 }
 
-/* HEADER */
-
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 27px;
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
 }
 
-.logo {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: 2px;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  font-size:19px;
 }
 
-.logo span {
-    color: var(--accent);
+.brand-icon {
+  width:39px;
+  height:39px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  background:linear-gradient(145deg,#393148,#171520);
+  border:1px solid #ffffff20;
+  font-size:23px;
+}
+
+.header-user {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(145deg, #77708d, #292536);
-    font-size: 21px;
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--card2);
+  color:var(--accent);
 }
-
-/* HERO */
 
 .hero {
-    position: relative;
-    overflow: hidden;
-    min-height: 230px;
-    padding: 28px 23px;
-    border-radius: 24px;
-    margin-bottom: 32px;
-    border: 1px solid var(--border);
-
-    background:
-        radial-gradient(circle at 75% 20%, #a9a0c544, transparent 25%),
-        radial-gradient(ellipse at 70% 100%, #454052, transparent 50%),
-        linear-gradient(145deg, #252333, #10121c 70%, #101b25);
+  position:relative;
+  overflow:hidden;
+  padding:38px;
+  border:1px solid var(--border);
+  border-radius:27px;
+  background:
+    radial-gradient(ellipse at 80% 120%,#55507155,transparent 55%),
+    linear-gradient(120deg,#201e2b,#11121b 65%,#292437);
+  min-height:220px;
+  margin-bottom:25px;
 }
 
-.hero::after {
-    content: "✦";
-    position: absolute;
-    right: 24px;
-    bottom: 0;
-    font-size: 130px;
-    color: #d7cafa;
-    opacity: .16;
-    pointer-events: none;
+.hero:after {
+  content:"✦";
+  position:absolute;
+  right:8%;
+  top:10px;
+  font-size:170px;
+  color:#d8c9ff13;
+  pointer-events:none;
 }
 
-.hero small {
-    color: #c1b9d1;
-    font-size: 11px;
-    letter-spacing: 3px;
+.hero-label {
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
 }
 
 .hero h1 {
-    position: relative;
-    z-index: 1;
-    max-width: 330px;
-    font-size: 29px;
-    line-height: 1.2;
-    margin-top: 17px;
+  max-width:570px;
+  font-size:clamp(27px,5vw,43px);
+  line-height:1.12;
+  margin:15px 0 12px;
+  position:relative;
+  z-index:1;
 }
 
 .hero p {
-    position: relative;
-    z-index: 1;
-    max-width: 270px;
-    color: #bbb5c9;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 13px;
+  color:var(--muted);
+  max-width:450px;
+  line-height:1.6;
+  position:relative;
+  z-index:1;
 }
 
-/* SECTIONS */
-
-.section-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 17px;
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:30px 0 16px;
 }
 
-.section {
-    margin-top: 27px;
+.section-head h2 {
+  font-size:21px;
+  margin:0;
 }
 
-/* CATEGORIES */
+.muted { color:var(--muted); }
 
 .categories {
-    display: flex;
-    gap: 9px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scrollbar-width: none;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:3px 0 14px;
+  scrollbar-width:none;
 }
 
-.categories::-webkit-scrollbar {
-    display: none;
+.categories button {
+  flex-shrink:0;
+  padding:10px 17px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--card);
+  color:var(--muted);
 }
 
-.category {
-    flex-shrink: 0;
-    padding: 11px 16px;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    background: var(--card);
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 13px;
+.categories button.active {
+  background:var(--accent);
+  color:#171521;
+  border-color:var(--accent);
 }
-
-.category.active {
-    background: #393147;
-    color: white;
-    border-color: #b9a6e755;
-}
-
-/* PRODUCTS */
 
 .products {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
 }
 
 .product {
-    min-width: 0;
-    padding: 13px;
-    background: linear-gradient(150deg, #22212e, #14141d);
-    border: 1px solid var(--border);
-    border-radius: 19px;
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,#1c1b27,#13131c);
+  border-radius:19px;
+  padding:17px;
+  min-width:0;
+  transition:.2s;
+}
+
+.product:hover {
+  transform:translateY(-3px);
+  border-color:#c5b4eb55;
 }
 
 .product-art {
-    height: 105px;
-    border-radius: 13px;
-    margin-bottom: 13px;
-    display: grid;
-    place-items: center;
-    font-size: 38px;
-    background:
-        radial-gradient(circle at 50% 45%, #a99acb44, transparent 45%),
-        linear-gradient(145deg, #333044, #171923);
+  height:115px;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 50% 50%,#bca9e533,transparent 60%),
+    linear-gradient(135deg,#292638,#14141e);
+  display:grid;
+  place-items:center;
+  font-size:43px;
+  color:var(--accent);
+  margin-bottom:14px;
 }
 
 .product h3 {
-    font-size: 14px;
-    margin-bottom: 7px;
+  font-size:15px;
+  margin:0 0 7px;
 }
 
 .product p {
-    color: #9692a3;
-    font-size: 11px;
-    line-height: 1.5;
-    min-height: 34px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  min-height:36px;
+  margin:0 0 15px;
 }
 
 .product-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 7px;
-    margin-top: 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
 }
 
 .price {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 750;
+  font-weight:750;
+  font-size:16px;
 }
 
-.buy {
-    border: none;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #17131e;
-    padding: 9px 12px;
-    font-weight: 750;
-    font-size: 11px;
-    cursor: pointer;
+.primary {
+  border:0;
+  border-radius:11px;
+  padding:10px 13px;
+  background:var(--accent);
+  color:#171521;
+  font-weight:700;
 }
 
-/* PAGES */
-
-.page {
-    display: none;
+.secondary {
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:10px 13px;
+  background:var(--card2);
+  color:var(--text);
 }
 
-.page.active {
-    display: block;
-}
+.page { display:none; }
+.page.active { display:block; }
 
 .empty {
-    color: var(--muted);
-    font-size: 14px;
-    padding: 25px 0;
-    line-height: 1.6;
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
 }
 
-.profile-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 23px;
-    margin-top: 18px;
+.profile-card,.panel-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:20px;
+  margin-bottom:14px;
 }
 
-.profile-card p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 12px;
+.profile-main {
+  display:flex;
+  align-items:center;
+  gap:14px;
 }
 
-/* NAVIGATION */
+.profile-avatar {
+  width:55px;
+  height:55px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:var(--card2);
+  color:var(--accent);
+  font-size:24px;
+}
+
+.profile-main h2 { margin:0 0 5px; }
+.profile-main p { margin:0;color:var(--muted);font-size:13px; }
 
 .nav {
-    position: fixed;
-    z-index: 10;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    justify-content: space-around;
-    background: #101018ed;
-    border-top: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-    padding: 13px 8px calc(13px + env(safe-area-inset-bottom));
+  position:fixed;
+  z-index:10;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(500px,calc(100% - 25px));
+  padding:9px;
+  display:flex;
+  justify-content:space-around;
+  gap:5px;
+  border:1px solid #ffffff20;
+  border-radius:20px;
+  background:#15141deF;
+  backdrop-filter:blur(20px);
 }
 
 .nav button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    background: none;
-    border: none;
-    color: #777487;
-    font-size: 11px;
-    cursor: pointer;
+  flex:1;
+  border:0;
+  border-radius:13px;
+  padding:10px 5px;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
 }
 
 .nav button.active {
-    color: var(--accent);
+  background:#c5b4eb20;
+  color:var(--accent);
 }
 
-.nav span {
-    font-size: 21px;
+.nav button span {
+  display:block;
+  font-size:19px;
+  margin-bottom:4px;
 }
 
-/* TABLET */
+#adminPage { display:none; }
 
-@media (min-width: 600px) {
-    .app {
-        padding: 30px 28px 110px;
-    }
-
-    .hero {
-        min-height: 280px;
-        padding: 40px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-        max-width: 470px;
-    }
-
-    .hero p {
-        font-size: 15px;
-        max-width: 360px;
-    }
-
-    .products {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-    }
-
-    .product {
-        padding: 18px;
-    }
-
-    .product-art {
-        height: 145px;
-        font-size: 48px;
-    }
-
-    .product h3 {
-        font-size: 16px;
-    }
-
-    .product p {
-        font-size: 13px;
-    }
-
-    .buy {
-        font-size: 12px;
-        padding: 11px 15px;
-    }
-
-    .section-title {
-        font-size: 23px;
-    }
-
-    .nav {
-        left: 50%;
-        transform: translateX(-50%);
-        width: min(650px, calc(100% - 40px));
-        bottom: 18px;
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 15px;
-    }
+.admin-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
 
-/* DESKTOP */
-
-@media (min-width: 1024px) {
-    body {
-        background:
-            radial-gradient(ellipse at 50% 0%, #292337 0%, transparent 55%),
-            var(--bg);
-    }
-
-    .app {
-        padding: 35px 45px 90px;
-    }
-
-    .header {
-        margin-bottom: 38px;
-    }
-
-    .logo {
-        font-size: 27px;
-    }
-
-    .hero {
-        min-height: 330px;
-        padding: 55px;
-        border-radius: 30px;
-    }
-
-    .hero h1 {
-        font-size: 47px;
-        max-width: 570px;
-    }
-
-    .hero p {
-        font-size: 16px;
-        max-width: 420px;
-    }
-
-    .hero::after {
-        font-size: 190px;
-        right: 90px;
-        bottom: 10px;
-    }
-
-    .products {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 22px;
-    }
-
-    .product {
-        padding: 20px;
-        border-radius: 22px;
-        transition: transform .2s, border-color .2s;
-    }
-
-    .product:hover {
-        transform: translateY(-5px);
-        border-color: #b7a5e866;
-    }
-
-    .product-art {
-        height: 175px;
-    }
-
-    .product h3 {
-        font-size: 17px;
-    }
-
-    .section-title {
-        font-size: 25px;
-    }
-
-    .category {
-        padding: 13px 20px;
-    }
-
-    .buy:hover {
-        opacity: .8;
-    }
-
-    .nav {
-        top: 0;
-        bottom: auto;
-        left: auto;
-        right: max(45px, calc((100% - 1160px) / 2));
-        transform: none;
-        width: auto;
-        background: transparent;
-        border: none;
-        backdrop-filter: none;
-        justify-content: flex-end;
-        gap: 30px;
-        padding: 38px 0;
-    }
-
-    .nav button {
-        font-size: 13px;
-    }
+.admin-input {
+  width:100%;
+  margin:7px 0;
+  padding:12px;
+  color:var(--text);
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
 }
 
-/* SMALL PHONES */
+.admin-input:focus { border-color:var(--accent); }
 
-@media (max-width: 380px) {
-    .app {
-        padding-left: 13px;
-        padding-right: 13px;
-    }
+.admin-row {
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
 
-    .hero h1 {
-        font-size: 24px;
-    }
+.admin-row:last-child { border-bottom:0; }
 
-    .product-art {
-        height: 85px;
-    }
+.admin-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
 
-    .product-bottom {
-        flex-wrap: wrap;
-    }
+.small-btn {
+  border:1px solid var(--border);
+  background:var(--card2);
+  color:var(--text);
+  border-radius:9px;
+  padding:8px 10px;
+  font-size:12px;
+}
+
+.danger { color:var(--danger); }
+
+.toast {
+  position:fixed;
+  z-index:30;
+  left:50%;
+  bottom:95px;
+  transform:translateX(-50%);
+  background:#292638;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 18px;
+  display:none;
+  max-width:90%;
+  text-align:center;
+}
+
+@media(max-width:950px) {
+  .products { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+@media(max-width:650px) {
+  .app { padding:17px 14px 105px; }
+  header { margin-bottom:20px; }
+  .hero { padding:26px 21px;min-height:205px; }
+  .hero:after { right:-5px;font-size:130px; }
+  .products { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+  .product { padding:12px; }
+  .product-art { height:95px; }
+  .product h3 { font-size:14px; }
+  .product-bottom { align-items:flex-start;flex-direction:column; }
+  .product-bottom button { width:100%; }
+  .admin-grid { grid-template-columns:1fr; }
+}
+
+@media(min-width:900px) {
+  .nav {
+    position:static;
+    transform:none;
+    width:auto;
+    margin:0 0 25px auto;
+    max-width:500px;
+  }
+  .nav button { padding:10px 15px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
-    <header class="header">
-        <div class="logo">STAR<span>FLOW</span></div>
-        <div class="avatar">✦</div>
-    </header>
-
-    <main>
-
-        <!-- HOME -->
-
-        <section class="page active" id="home">
-
-            <div class="hero">
-                <small>WELCOME TO STARFLOW</small>
-                <h1>Твой цифровой мир начинается здесь</h1>
-                <p>Покупки, заказы и управление в одном месте.</p>
-            </div>
-
-            <div class="section">
-                <h2 class="section-title">Категории</h2>
-
-                <div class="categories">
-                    <button class="category active" data-category="all">Все</button>
-                    <button class="category" data-category="digital">Цифровые товары</button>
-                    <button class="category" data-category="services">Услуги</button>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2 class="section-title">Популярное</h2>
-                <div class="products" id="products"></div>
-            </div>
-
-        </section>
-
-        <!-- CATALOG -->
-
-        <section class="page" id="catalog">
-            <h2 class="section-title">Каталог</h2>
-
-            <div class="categories">
-                <button class="category active" data-category="all">Все товары</button>
-                <button class="category" data-category="digital">Цифровые</button>
-                <button class="category" data-category="services">Услуги</button>
-            </div>
-
-            <div class="products section" id="catalog-products"></div>
-        </section>
-
-        <!-- ORDERS -->
-
-        <section class="page" id="orders">
-            <h2 class="section-title">Мои заказы</h2>
-            <div class="empty" id="orders-content">
-                Здесь будут отображаться твои покупки.
-            </div>
-        </section>
-
-        <!-- PROFILE -->
-
-        <section class="page" id="profile">
-            <h2 class="section-title">Профиль</h2>
-
-            <div class="profile-card">
-                <h3 id="username">Пользователь StarFlow</h3>
-                <p id="user-id">Telegram ID: не определён</p>
-                <p>Добро пожаловать в StarFlow.</p>
-            </div>
-        </section>
-
-    </main>
-</div>
-
-<!-- BOTTOM NAV -->
+<header>
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    <span id="brandName">STARFLOW</span>
+  </div>
+  <div class="header-user">
+    <span id="headerUser">Гость</span>
+    <div class="avatar">✦</div>
+  </div>
+</header>
 
 <nav class="nav">
-    <button class="active" data-page="home">
-        <span>⌂</span>Главная
-    </button>
-
-    <button data-page="catalog">
-        <span>▦</span>Каталог
-    </button>
-
-    <button data-page="orders">
-        <span>▤</span>Заказы
-    </button>
-
-    <button data-page="profile">
-        <span>♙</span>Профиль
-    </button>
+  <button class="active" data-page="home" onclick="switchPage('home',this)">
+    <span>⌂</span>Главная
+  </button>
+  <button data-page="catalog" onclick="switchPage('catalog',this)">
+    <span>◇</span>Каталог
+  </button>
+  <button data-page="orders" onclick="switchPage('orders',this)">
+    <span>▤</span>Заказы
+  </button>
+  <button data-page="profile" onclick="switchPage('profile',this)">
+    <span>◉</span>Профиль
+  </button>
 </nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-label">WELCOME TO STARFLOW</div>
+    <h1 id="heroTitle">Твой цифровой мир начинается здесь</h1>
+    <p>Открой каталог StarFlow и найди то, что тебе нужно.</p>
+    <button class="primary" onclick="switchPage('catalog')">Открыть каталог</button>
+  </div>
+
+  <div class="section-head">
+    <h2>Популярное</h2>
+    <span class="muted">StarFlow Store</span>
+  </div>
+  <div class="products" id="featuredProducts"></div>
+</section>
+
+<section id="catalog" class="page">
+  <div class="section-head">
+    <h2>Каталог</h2>
+    <span class="muted" id="productCount"></span>
+  </div>
+  <div class="categories" id="categories"></div>
+  <div class="products" id="catalogProducts"></div>
+</section>
+
+<section id="orders" class="page">
+  <div class="section-head"><h2>Мои заказы</h2></div>
+  <div class="empty">История заказов пока пуста.</div>
+</section>
+
+<section id="profile" class="page">
+  <div class="section-head"><h2>Профиль</h2></div>
+
+  <div class="profile-card">
+    <div class="profile-main">
+      <div class="profile-avatar">✦</div>
+      <div>
+        <h2 id="profileName">Пользователь</h2>
+        <p id="profileUsername">Telegram</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-card">
+    <h3>StarFlow</h3>
+    <p class="muted">Цифровой магазин внутри Telegram.</p>
+    <button class="secondary" onclick="openAdminPanel()">✦ Админ-панель</button>
+  </div>
+</section>
+
+<section id="adminPage">
+  <div class="section-head">
+    <h2>✦ Управление StarFlow</h2>
+    <button class="secondary" onclick="closeAdminPanel()">Назад</button>
+  </div>
+
+  <div class="admin-grid">
+    <div class="panel-card">
+      <h3>Новый товар</h3>
+      <input class="admin-input" id="pName" placeholder="Название товара">
+      <textarea class="admin-input" id="pDescription" placeholder="Описание товара"></textarea>
+      <input class="admin-input" id="pPrice" type="number" min="0" placeholder="Цена">
+      <select class="admin-input" id="pCategory"></select>
+      <button class="primary" onclick="addProduct()">Добавить товар</button>
+    </div>
+
+    <div class="panel-card">
+      <h3>Новая категория</h3>
+      <input class="admin-input" id="cName" placeholder="Название категории">
+      <button class="primary" onclick="addCategory()">Добавить категорию</button>
+    </div>
+
+    <div class="panel-card">
+      <h3>Настройки магазина</h3>
+      <input class="admin-input" id="shopName" placeholder="Название">
+      <input class="admin-input" id="shopGreeting" placeholder="Приветствие">
+      <button class="primary" onclick="saveSettings()">Сохранить</button>
+    </div>
+
+    <div class="panel-card">
+      <h3>Обновление данных</h3>
+      <p class="muted">Загрузить актуальные товары, категории и заказы.</p>
+      <button class="secondary" onclick="refreshAdmin()">Обновить</button>
+    </div>
+  </div>
+
+  <div class="panel-card">
+    <h3>Товары</h3>
+    <div id="adminProducts">Загрузка...</div>
+  </div>
+
+  <div class="panel-card">
+    <h3>Категории</h3>
+    <div id="adminCategories">Загрузка...</div>
+  </div>
+
+  <div class="panel-card">
+    <h3>Заказы</h3>
+    <div id="adminOrders">Загрузка...</div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const tg = window.Telegram?.WebApp;
-
 tg?.ready();
 tg?.expand();
 
-const user = tg?.initDataUnsafe?.user;
+const state = {
+  settings: { name:"StarFlow", greeting:"Твой цифровой мир начинается здесь" },
+  categories: [],
+  products: [],
+  activeCategory: "all"
+};
 
-if (user) {
-    document.getElementById("username").textContent =
-        user.first_name || "Пользователь";
-
-    document.getElementById("user-id").textContent =
-        "Telegram ID: " + user.id;
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => el.style.display = "none", 2600);
 }
 
-// ДЕМО-КАТАЛОГ
-// Позже товары будут загружаться из базы данных.
+function switchPage(page, button) {
+  document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+  document.getElementById("adminPage").style.display = "none";
+  document.getElementById(page).classList.add("active");
 
-const products = [
-    {
-        id: 1,
-        name: "Цифровой товар",
-        description: "Демонстрационная карточка товара",
-        price: 150,
-        category: "digital",
-        icon: "✦"
-    },
-    {
-        id: 2,
-        name: "Премиум услуга",
-        description: "Демонстрационная услуга магазина",
-        price: 250,
-        category: "services",
-        icon: "◇"
-    },
-    {
-        id: 3,
-        name: "Цифровой набор",
-        description: "Пример позиции каталога",
-        price: 300,
-        category: "digital",
-        icon: "✧"
-    },
-    {
-        id: 4,
-        name: "Дополнительная услуга",
-        description: "Ещё одна демонстрационная позиция",
-        price: 100,
-        category: "services",
-        icon: "☾"
-    }
-];
+  document.querySelectorAll(".nav button").forEach(el => el.classList.remove("active"));
+  if (button) button.classList.add("active");
+  else {
+    const navButton = document.querySelector(`[data-page="${page}"]`);
+    if (navButton) navButton.classList.add("active");
+  }
 
-function renderProducts(target, category = "all") {
-    const container = document.getElementById(target);
+  if (page === "catalog") renderCatalog();
+}
 
-    const filtered = products.filter(product =>
-        category === "all" || product.category === category
+function setProfile() {
+  const user = tg?.initDataUnsafe?.user;
+  if (!user) return;
+
+  const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
+  document.getElementById("headerUser").textContent = name || "Пользователь";
+  document.getElementById("profileName").textContent = name || "Пользователь";
+  document.getElementById("profileUsername").textContent =
+    user.username ? "@" + user.username : "Telegram";
+}
+
+async function api(path, method = "GET", body = null) {
+  const response = await fetch(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Ошибка сервера");
+  return result;
+}
+
+async function adminApi(path, method = "GET", body = null) {
+  if (!tg?.initData) {
+    throw new Error("Открой Mini App через Telegram");
+  }
+
+  const response = await fetch(path, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Telegram-Init-Data": tg.initData
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Нет доступа");
+  return result;
+}
+
+async function loadStore() {
+  try {
+    const data = await api("/api/store");
+    state.settings = data.settings || state.settings;
+    state.categories = data.categories || [];
+    state.products = data.products || [];
+
+    document.getElementById("brandName").textContent =
+      state.settings.name.toUpperCase();
+
+    document.getElementById("heroTitle").textContent =
+      state.settings.greeting;
+
+    renderCatalog();
+    renderFeatured();
+  } catch (error) {
+    toast("Не удалось загрузить каталог: " + error.message);
+  }
+}
+
+function productCard(product) {
+  const card = document.createElement("article");
+  card.className = "product";
+
+  const art = document.createElement("div");
+  art.className = "product-art";
+  art.textContent = "✦";
+
+  const title = document.createElement("h3");
+  title.textContent = product.name;
+
+  const description = document.createElement("p");
+  description.textContent = product.description || "Цифровой товар StarFlow";
+
+  const bottom = document.createElement("div");
+  bottom.className = "product-bottom";
+
+  const price = document.createElement("span");
+  price.className = "price";
+  price.textContent = `${product.price} ₽`;
+
+  const button = document.createElement("button");
+  button.className = "primary";
+  button.textContent = "Подробнее";
+  button.onclick = () => {
+    tg?.showPopup?.({
+      title: product.name,
+      message: `${product.description || ""}\nЦена: ${product.price} ₽`,
+      buttons: [{ type:"ok", text:"Понятно" }]
+    }) || toast(`${product.name}: ${product.price} ₽`);
+  };
+
+  bottom.append(price, button);
+  card.append(art, title, description, bottom);
+  return card;
+}
+
+function renderFeatured() {
+  const container = document.getElementById("featuredProducts");
+  container.replaceChildren();
+
+  state.products.slice(0, 4).forEach(product => {
+    container.append(productCard(product));
+  });
+
+  if (!state.products.length) {
+    container.innerHTML = '<div class="empty">Товары скоро появятся</div>';
+  }
+}
+
+function renderCatalog() {
+  const categories = document.getElementById("categories");
+  const products = document.getElementById("catalogProducts");
+
+  categories.replaceChildren();
+  products.replaceChildren();
+
+  const allButton = document.createElement("button");
+  allButton.textContent = "Все";
+  allButton.className = state.activeCategory === "all" ? "active" : "";
+  allButton.onclick = () => {
+    state.activeCategory = "all";
+    renderCatalog();
+  };
+  categories.append(allButton);
+
+  state.categories.forEach(category => {
+    const button = document.createElement("button");
+    button.textContent = category.name;
+    button.className = state.activeCategory === category.id ? "active" : "";
+    button.onclick = () => {
+      state.activeCategory = category.id;
+      renderCatalog();
+    };
+    categories.append(button);
+  });
+
+  const filtered = state.activeCategory === "all"
+    ? state.products
+    : state.products.filter(p => p.category === state.activeCategory);
+
+  document.getElementById("productCount").textContent =
+    `${filtered.length} товаров`;
+
+  filtered.forEach(product => products.append(productCard(product)));
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "В этой категории пока нет товаров";
+    products.append(empty);
+  }
+}
+
+// Админ-панель
+
+async function openAdminPanel() {
+  try {
+    const data = await adminApi("/api/admin/data");
+
+    document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+    document.getElementById("adminPage").style.display = "block";
+
+    renderAdminData(data);
+
+    document.getElementById("shopName").value = data.settings.name || "";
+    document.getElementById("shopGreeting").value = data.settings.greeting || "";
+
+    await loadAdminOrders();
+    document.getElementById("adminPage").scrollIntoView({ behavior:"smooth" });
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+function closeAdminPanel() {
+  document.getElementById("adminPage").style.display = "none";
+  switchPage("profile");
+}
+
+function renderAdminData(data) {
+  state.categories = data.categories || [];
+  state.products = data.products || [];
+
+  const productBox = document.getElementById("adminProducts");
+  const categoryBox = document.getElementById("adminCategories");
+  const select = document.getElementById("pCategory");
+
+  productBox.replaceChildren();
+  categoryBox.replaceChildren();
+  select.replaceChildren();
+
+  state.categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category.id;
+    option.textContent = category.name;
+    select.append(option);
+  });
+
+  state.products.forEach(product => {
+    const row = document.createElement("div");
+    row.className = "admin-row";
+
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = product.name;
+
+    const details = document.createElement("div");
+    details.className = "muted";
+    details.textContent =
+      `${product.price} ₽ · ${product.enabled ? "Включён" : "Выключен"}`;
+
+    info.append(title, details);
+
+    const actions = document.createElement("div");
+    actions.className = "admin-actions";
+
+    actions.append(
+      makeButton(product.enabled ? "Выключить" : "Включить",
+        () => updateProduct(product.id, { enabled:!product.enabled })),
+      makeButton("Изменить", () => editProduct(product)),
+      makeButton("Удалить", () => deleteProduct(product.id), true)
     );
 
-    container.innerHTML = filtered.map(product => `
-        <article class="product">
-            <div class="product-art">${product.icon}</div>
+    row.append(info, actions);
+    productBox.append(row);
+  });
 
-            <h3>${product.name}</h3>
-            <p>${product.description}</p>
+  state.categories.forEach(category => {
+    const row = document.createElement("div");
+    row.className = "admin-row";
 
-            <div class="product-bottom">
-                <span class="price">${product.price} ⭐</span>
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = category.name;
 
-                <button class="buy" onclick="openProduct(${product.id})">
-                    Открыть
-                </button>
-            </div>
-        </article>
-    `).join("");
+    const id = document.createElement("div");
+    id.className = "muted";
+    id.textContent = "ID: " + category.id;
+
+    info.append(title, id);
+
+    const actions = document.createElement("div");
+    actions.className = "admin-actions";
+
+    actions.append(
+      makeButton(category.enabled ? "Выключить" : "Включить",
+        () => updateCategory(category.id, { enabled:!category.enabled })),
+      makeButton("Переименовать", () => renameCategory(category)),
+      makeButton("Удалить", () => deleteCategory(category.id), true)
+    );
+
+    row.append(info, actions);
+    categoryBox.append(row);
+  });
+
+  if (!state.products.length) productBox.textContent = "Товаров пока нет";
+  if (!state.categories.length) categoryBox.textContent = "Категорий пока нет";
 }
 
-function openProduct(id) {
-    const product = products.find(p => p.id === id);
-    if (!product) return;
+function makeButton(label, callback, danger = false) {
+  const button = document.createElement("button");
+  button.className = "small-btn" + (danger ? " danger" : "");
+  button.textContent = label;
+  button.onclick = callback;
+  return button;
+}
 
-    const message = `${product.description}\nЦена: ${product.price} ⭐`;
+async function refreshAdmin() {
+  try {
+    const data = await adminApi("/api/admin/data");
+    renderAdminData(data);
+    await loadAdminOrders();
+    toast("Данные обновлены");
+  } catch (error) {
+    toast(error.message);
+  }
+}
 
-    if (tg) {
-        tg.showPopup({
-            title: product.name,
-            message,
-            buttons: [
-                {id: "cancel", type: "cancel", text: "Закрыть"},
-                {id: "buy", type: "default", text: "Продолжить"}
-            ]
-        }, (buttonId) => {
-            if (buttonId === "buy") {
-                tg.showAlert(
-                    "Оплата появится после подключения сервера."
-                );
-            }
-        });
-    } else {
-        alert(`${product.name}\n${message}`);
+async function addProduct() {
+  try {
+    await adminApi("/api/admin/products", "POST", {
+      name: document.getElementById("pName").value.trim(),
+      description: document.getElementById("pDescription").value.trim(),
+      price: Number(document.getElementById("pPrice").value),
+      category: document.getElementById("pCategory").value
+    });
+
+    document.getElementById("pName").value = "";
+    document.getElementById("pDescription").value = "";
+    document.getElementById("pPrice").value = "";
+
+    await refreshAdmin();
+    toast("Товар добавлен");
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function editProduct(product) {
+  const name = prompt("Название товара", product.name);
+  if (name === null) return;
+
+  const price = prompt("Цена товара", product.price);
+  if (price === null) return;
+
+  const description = prompt("Описание товара", product.description || "");
+  if (description === null) return;
+
+  try {
+    await adminApi(`/api/admin/products/${encodeURIComponent(product.id)}`, "PUT", {
+      name,
+      price:Number(price),
+      description
+    });
+    await refreshAdmin();
+    toast("Товар изменён");
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function updateProduct(id, changes) {
+  try {
+    await adminApi(`/api/admin/products/${encodeURIComponent(id)}`, "PUT", changes);
+    await refreshAdmin();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function deleteProduct(id) {
+  if (!confirm("Удалить этот товар?")) return;
+
+  try {
+    await adminApi(`/api/admin/products/${encodeURIComponent(id)}`, "DELETE");
+    await refreshAdmin();
+    toast("Товар удалён");
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function addCategory() {
+  const name = document.getElementById("cName").value.trim();
+  if (!name) return toast("Введи название категории");
+
+  try {
+    await adminApi("/api/admin/categories", "POST", { name });
+    document.getElementById("cName").value = "";
+    await refreshAdmin();
+    toast("Категория добавлена");
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function updateCategory(id, changes) {
+  try {
+    await adminApi(`/api/admin/categories/${encodeURIComponent(id)}`, "PUT", changes);
+    await refreshAdmin();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function renameCategory(category) {
+  const name = prompt("Новое название", category.name);
+  if (name === null || !name.trim()) return;
+  await updateCategory(category.id, { name:name.trim() });
+}
+
+async function deleteCategory(id) {
+  if (!confirm("Удалить категорию?")) return;
+
+  try {
+    await adminApi(`/api/admin/categories/${encodeURIComponent(id)}`, "DELETE");
+    await refreshAdmin();
+    toast("Категория удалена");
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function saveSettings() {
+  try {
+    await adminApi("/api/admin/settings", "PUT", {
+      name:document.getElementById("shopName").value,
+      greeting:document.getElementById("shopGreeting").value
+    });
+
+    await loadStore();
+    toast("Настройки сохранены");
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function loadAdminOrders() {
+  try {
+    const result = await adminApi("/api/admin/orders");
+    const container = document.getElementById("adminOrders");
+    container.replaceChildren();
+
+    if (!result.orders?.length) {
+      container.textContent = "Заказов пока нет";
+      return;
     }
+
+    result.orders.forEach(order => {
+      const row = document.createElement("div");
+      row.className = "admin-row";
+      row.textContent =
+        `Заказ ${order.id || ""} · ${order.status || "Без статуса"}`;
+      container.append(row);
+    });
+  } catch (error) {
+    document.getElementById("adminOrders").textContent = error.message;
+  }
 }
 
-// NAVIGATION
-
-function switchPage(page) {
-    document.querySelectorAll(".page").forEach(element => {
-        element.classList.toggle("active", element.id === page);
-    });
-
-    document.querySelectorAll(".nav button").forEach(element => {
-        element.classList.toggle(
-            "active",
-            element.dataset.page === page
-        );
-    });
-}
-
-document.querySelectorAll(".nav button").forEach(button => {
-    button.addEventListener("click", () => {
-        switchPage(button.dataset.page);
-    });
-});
-
-// CATEGORY FILTERS
-
-document.querySelectorAll(".categories").forEach(group => {
-    group.querySelectorAll(".category").forEach(button => {
-        button.addEventListener("click", () => {
-            const category = button.dataset.category;
-
-            group.querySelectorAll(".category").forEach(item => {
-                item.classList.toggle("active", item === button);
-            });
-
-            const page = button.closest("#catalog")
-                ? "catalog-products"
-                : "products";
-
-            renderProducts(page, category);
-        });
-    });
-});
-
-// INITIAL RENDER
-
-renderProducts("products");
-renderProducts("catalog-products");
-
+setProfile();
+loadStore();
 </script>
-
 </body>
 </html>
