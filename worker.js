@@ -1,98 +1,107 @@
+const KV_KEY = "starflow_state_v1";
 
-const DEFAULT_DATA = {
+const DEFAULT_STATE = {
   settings: {
-    storeName: "StarFlow",
-    heroText: "Твой цифровой мир начинается здесь."
+    name: "STARFLOW",
+    heroTitle: "Твой цифровой мир начинается здесь",
+    heroDesc:
+      "Минималистичный магазин цифровых товаров и услуг. Быстрый выбор, моментальное оформление и удобное управление заказами прямо в Telegram и браузере.",
   },
   categories: [
-    { id: "digital", name: "Цифровые товары", active: true },
-    { id: "services", name: "Услуги", active: true }
+    { id: "digital", name: "Цифровые наборы", active: true },
+    { id: "design", name: "Дизайн и пресеты", active: true },
+    { id: "services", name: "Услуги", active: true },
   ],
   products: [
     {
       id: "demo-1",
-      name: "Цифровой набор",
-      description: "Демонстрационный товар",
+      name: "Цифровой набор ✦",
+      description: "Базовый демонстрационный комплект для тестирования витрины StarFlow.",
       price: 150,
       icon: "✦",
       categoryId: "digital",
-      active: true
+      active: true,
     },
     {
       id: "demo-2",
-      name: "Премиум услуга",
-      description: "Демонстрационная услуга",
-      price: 250,
-      icon: "◇",
+      name: "Пресеты «Ночная пустыня»",
+      description: "Атмосферные цветокоррекции в тёмных лавандовых тонах для фото и видео.",
+      price: 390,
+      icon: "🌙",
+      categoryId: "design",
+      active: true,
+    },
+    {
+      id: "demo-3",
+      name: "UI-кит StarFlow",
+      description: "Коллекция минималистичных карточек, кнопок и сеток в стиле Apple.",
+      price: 590,
+      icon: "◫",
+      categoryId: "design",
+      active: true,
+    },
+    {
+      id: "demo-4",
+      name: "Настройка Mini App",
+      description: "Помощь с подключением Telegram Bot, Cloudflare Worker и базы KV.",
+      price: 1200,
+      icon: "⚡",
       categoryId: "services",
-      active: true
-    }
+      active: true,
+    },
   ],
-  orders: []
+  orders: [],
 };
 
-const headers = {
-  "Content-Type": "application/json; charset=utf-8",
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
-  "Access-Control-Allow-Headers":
-    "Content-Type,X-Admin-Key,X-Test-User"
-};
-
-function response(data, status = 200) {
+function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type,X-Admin-Key,Authorization",
+      ...extraHeaders,
+    },
   });
 }
 
-function uid() {
-  return crypto.randomUUID();
-}
-
-async function getData(env) {
-  let data = await env.STARFLOW_KV.get(
-    "starflow:data",
-    "json"
-  );
-
-  if (!data) {
-    data = structuredClone(DEFAULT_DATA);
-    await saveData(env, data);
+async function loadState(env) {
+  if (!env.STARFLOW_KV) {
+    throw new Error("Не привязано хранилище STARFLOW_KV в настройках Worker");
   }
-
-  return data;
-}
-
-async function saveData(env, data) {
-  await env.STARFLOW_KV.put(
-    "starflow:data",
-    JSON.stringify(data)
-  );
-}
-
-function getUser(request, env) {
-  if (env.TEST_MODE === "true") {
-    const name =
-      request.headers.get("X-Test-User") || "Tester";
-
-    return {
-      id: "test:" + name.slice(0, 32),
-      name: name.slice(0, 32)
-    };
+  const raw = await env.STARFLOW_KV.get(KV_KEY, "json");
+  if (!raw || typeof raw !== "object") {
+    const initial = structuredClone(DEFAULT_STATE);
+    await env.STARFLOW_KV.put(KV_KEY, JSON.stringify(initial));
+    return initial;
   }
+  return {
+    settings: { ...DEFAULT_STATE.settings, ...(raw.settings || {}) },
+    categories: Array.isArray(raw.categories) ? raw.categories : [],
+    products: Array.isArray(raw.products) ? raw.products : [],
+    orders: Array.isArray(raw.orders) ? raw.orders : [],
+  };
+}
 
-  return null;
+async function saveState(env, state) {
+  await env.STARFLOW_KV.put(KV_KEY, JSON.stringify(state));
 }
 
 function isAdmin(request, env) {
-  const key = request.headers.get("X-Admin-Key");
+  const expected = env.ADMIN_KEY;
+  if (!expected) return false;
+  const headerKey =
+    request.headers.get("X-Admin-Key") ||
+    request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") ||
+    "";
+  return headerKey.length > 0 && headerKey === expected;
+}
 
-  return Boolean(
-    env.ADMIN_KEY &&
-    key &&
-    key === env.ADMIN_KEY
-  );
+async function readJson(request) {
+  const text = await request.text();
+  if (!text || !text.trim()) return {};
+  return JSON.parse(text);
 }
 
 export default {
@@ -100,294 +109,197 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
-        headers
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type,X-Admin-Key,Authorization",
+        },
       });
     }
 
     const url = new URL(request.url);
-    const path = url.pathname;
-
-    if (!path.startsWith("/api/")) {
-      return new Response(
-        "StarFlow API is running",
-        { headers }
-      );
-    }
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    const method = request.method.toUpperCase();
 
     try {
-      if (!env.STARFLOW_KV) {
-        return response({
-          error: "KV STARFLOW_KV is not configured"
-        }, 500);
-      }
-
-      const data = await getData(env);
-      const user = getUser(request, env);
-
-      // HEALTH
-      if (path === "/api/health") {
-        return response({
+      // --- PUBLIC API ---
+      if (path === "/api/health" && method === "GET") {
+        return json({
           ok: true,
-          mode: env.TEST_MODE === "true"
-            ? "test"
-            : "restricted"
+          testMode: String(env.TEST_MODE || "true") === "true",
+          kvBound: Boolean(env.STARFLOW_KV),
         });
       }
 
-      // PUBLIC STORE
-      if (
-        path === "/api/store" &&
-        request.method === "GET"
-      ) {
-        return response({
-          settings: data.settings,
-          categories: data.categories.filter(
-            x => x.active !== false
-          ),
-          products: data.products.filter(
-            x => x.active !== false
-          )
+      if (path === "/api/store" && method === "GET") {
+        const state = await loadState(env);
+        return json({
+          settings: state.settings,
+          categories: state.categories.filter((c) => c.active !== false),
+          products: state.products.filter((p) => p.active !== false),
         });
       }
 
-      // CREATE TEST ORDER
-      if (
-        path === "/api/orders" &&
-        request.method === "POST"
-      ) {
-        if (!user) {
-          return response({
-            error: "Test mode is disabled"
-          }, 401);
-        }
+      if (path === "/api/orders" && method === "GET") {
+        const userId = url.searchParams.get("userId") || "";
+        const state = await loadState(env);
+        const orders = userId
+          ? state.orders.filter((o) => o.userId === userId)
+          : [];
+        return json({ orders });
+      }
 
-        const body = await request.json();
-
-        const product = data.products.find(
-          x => x.id === body.productId &&
-          x.active !== false
-        );
-
-        if (!product) {
-          return response({
-            error: "Product not found"
-          }, 404);
-        }
+      if (path === "/api/orders" && method === "POST") {
+        const body = await readJson(request);
+        const state = await loadState(env);
+        const product = state.products.find((p) => p.id === body.productId);
 
         const order = {
-          id: uid().slice(0, 8),
-          productId: product.id,
-          productName: product.name,
-          price: product.price,
-          userId: user.id,
-          userName: user.name,
+          id: "SF-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+          productId: product ? product.id : String(body.productId || ""),
+          productName: product
+            ? product.name
+            : String(body.productName || "Цифровой товар").slice(0, 120),
+          price: product ? Number(product.price) : Number(body.price || 0),
+          userId: String(body.userId || "test-user").slice(0, 64),
+          userName: String(body.userName || "Tester").slice(0, 80),
           status: "Тестовый заказ",
-          createdAt: Date.now()
+          createdAt: Date.now(),
         };
 
-        data.orders.push(order);
-        await saveData(env, data);
-
-        return response({
-          success: true,
-          order
-        }, 201);
+        state.orders.push(order);
+        await saveState(env, state);
+        return json({ order }, 201);
       }
 
-      // USER ORDERS
-      if (
-        path === "/api/orders" &&
-        request.method === "GET"
-      ) {
-        if (!user) {
-          return response({
-            error: "User not authorized"
-          }, 401);
-        }
-
-        return response({
-          orders: data.orders.filter(
-            x => x.userId === user.id
-          )
-        });
-      }
-
-      // ADMIN API
-      if (path.startsWith("/api/admin/")) {
+      // --- ADMIN API ---
+      if (path.startsWith("/api/admin")) {
         if (!isAdmin(request, env)) {
-          return response({
-            error: "Access denied"
-          }, 403);
+          return json({ error: "Неверный ключ администратора" }, 401);
         }
 
-        if (
-          path === "/api/admin/data" &&
-          request.method === "GET"
-        ) {
-          return response(data);
+        const state = await loadState(env);
+
+        if (path === "/api/admin/data" && method === "GET") {
+          return json(state);
         }
 
-        if (
-          path === "/api/admin/settings" &&
-          request.method === "PUT"
-        ) {
-          const body = await request.json();
-
-          data.settings = {
-            ...data.settings,
-            ...body
+        if (path === "/api/admin/settings" && method === "PUT") {
+          const body = await readJson(request);
+          state.settings = {
+            name: String(body.name || "STARFLOW").slice(0, 60),
+            heroTitle: String(body.heroTitle || state.settings.heroTitle).slice(0, 140),
+            heroDesc: String(body.heroDesc || state.settings.heroDesc).slice(0, 400),
           };
-
-          await saveData(env, data);
-          return response({ success: true });
+          await saveState(env, state);
+          return json({ settings: state.settings });
         }
 
-        // ADD PRODUCT
-        if (
-          path === "/api/admin/products" &&
-          request.method === "POST"
-        ) {
-          const body = await request.json();
-
-          if (!body.name || !body.categoryId) {
-            return response({
-              error: "Name and category are required"
-            }, 400);
-          }
-
+        if (path === "/api/admin/products" && method === "POST") {
+          const body = await readJson(request);
           const product = {
-            id: uid().slice(0, 8),
-            name: String(body.name).slice(0, 80),
-            description: String(
-              body.description || ""
-            ).slice(0, 300),
-            price: Math.max(0, Number(body.price) || 0),
-            icon: String(body.icon || "✦").slice(0, 4),
-            categoryId: String(body.categoryId),
-            active: true
+            id: "prod-" + Date.now().toString(36),
+            name: String(body.name || "Без названия").slice(0, 120),
+            description: String(body.description || "").slice(0, 400),
+            price: Math.max(0, Number(body.price || 0)),
+            icon: String(body.icon || "✦").slice(0, 300),
+            categoryId: String(body.categoryId || "digital"),
+            active: body.active !== false,
           };
-
-          data.products.push(product);
-          await saveData(env, data);
-
-          return response({
-            success: true,
-            product
-          }, 201);
+          state.products.push(product);
+          await saveState(env, state);
+          return json({ product }, 201);
         }
 
-        // EDIT / DELETE PRODUCT
-        if (path.startsWith("/api/admin/products/")) {
-          const id = path.split("/").pop();
+        const prodMatch = path.match(/^\/api\/admin\/products\/([^/]+)$/);
+        if (prodMatch) {
+          const id = decodeURIComponent(prodMatch[1]);
+          const idx = state.products.findIndex((p) => p.id === id);
+          if (idx === -1) return json({ error: "Товар не найден" }, 404);
 
-          const index = data.products.findIndex(
-            x => x.id === id
-          );
-
-          if (index === -1) {
-            return response({
-              error: "Product not found"
-            }, 404);
+          if (method === "PATCH" || method === "PUT") {
+            const body = await readJson(request);
+            state.products[idx] = {
+              ...state.products[idx],
+              ...(body.name !== undefined ? { name: String(body.name).slice(0, 120) } : {}),
+              ...(body.description !== undefined
+                ? { description: String(body.description).slice(0, 400) }
+                : {}),
+              ...(body.price !== undefined ? { price: Math.max(0, Number(body.price)) } : {}),
+              ...(body.icon !== undefined ? { icon: String(body.icon).slice(0, 300) } : {}),
+              ...(body.categoryId !== undefined ? { categoryId: String(body.categoryId) } : {}),
+              ...(body.active !== undefined ? { active: Boolean(body.active) } : {}),
+            };
+            await saveState(env, state);
+            return json({ product: state.products[idx] });
           }
 
-          if (request.method === "DELETE") {
-            data.products.splice(index, 1);
-            await saveData(env, data);
-
-            return response({ success: true });
-          }
-
-          if (request.method === "PATCH") {
-            data.products[index].active =
-              !data.products[index].active;
-
-            await saveData(env, data);
-
-            return response({
-              success: true,
-              product: data.products[index]
-            });
+          if (method === "DELETE") {
+            state.products.splice(idx, 1);
+            await saveState(env, state);
+            return json({ ok: true });
           }
         }
 
-        // ADD CATEGORY
-        if (
-          path === "/api/admin/categories" &&
-          request.method === "POST"
-        ) {
-          const body = await request.json();
-
-          if (!body.name) {
-            return response({
-              error: "Category name required"
-            }, 400);
-          }
-
+        if (path === "/api/admin/categories" && method === "POST") {
+          const body = await readJson(request);
           const category = {
-            id: uid().slice(0, 8),
-            name: String(body.name).slice(0, 50),
-            active: true
+            id: "cat-" + Date.now().toString(36),
+            name: String(body.name || "Категория").slice(0, 80),
+            active: body.active !== false,
           };
-
-          data.categories.push(category);
-          await saveData(env, data);
-
-          return response({
-            success: true,
-            category
-          }, 201);
+          state.categories.push(category);
+          await saveState(env, state);
+          return json({ category }, 201);
         }
 
-        // EDIT / DELETE CATEGORY
-        if (path.startsWith("/api/admin/categories/")) {
-          const id = path.split("/").pop();
+        const catMatch = path.match(/^\/api\/admin\/categories\/([^/]+)$/);
+        if (catMatch) {
+          const id = decodeURIComponent(catMatch[1]);
+          const idx = state.categories.findIndex((c) => c.id === id);
+          if (idx === -1) return json({ error: "Категория не найдена" }, 404);
 
-          const index = data.categories.findIndex(
-            x => x.id === id
-          );
-
-          if (index === -1) {
-            return response({
-              error: "Category not found"
-            }, 404);
+          if (method === "PUT" || method === "PATCH") {
+            const body = await readJson(request);
+            if (body.name !== undefined) {
+              state.categories[idx].name = String(body.name).slice(0, 80);
+            }
+            if (body.active !== undefined) {
+              state.categories[idx].active = Boolean(body.active);
+            }
+            await saveState(env, state);
+            return json({ category: state.categories[idx] });
           }
 
-          if (request.method === "DELETE") {
-            data.categories.splice(index, 1);
-            await saveData(env, data);
-
-            return response({ success: true });
-          }
-
-          if (request.method === "PUT") {
-            const body = await request.json();
-
-            data.categories[index].name =
-              String(body.name || data.categories[index].name)
-                .slice(0, 50);
-
-            await saveData(env, data);
-
-            return response({
-              success: true,
-              category: data.categories[index]
-            });
+          if (method === "DELETE") {
+            state.categories.splice(idx, 1);
+            await saveState(env, state);
+            return json({ ok: true });
           }
         }
 
-        return response({
-          error: "Admin route not found"
-        }, 404);
+        const orderMatch = path.match(/^\/api\/admin\/orders\/([^/]+)$/);
+        if (orderMatch && (method === "PATCH" || method === "PUT")) {
+          const id = decodeURIComponent(orderMatch[1]);
+          const order = state.orders.find((o) => o.id === id);
+          if (!order) return json({ error: "Заказ не найден" }, 404);
+          const body = await readJson(request);
+          order.status = String(body.status || order.status).slice(0, 60);
+          await saveState(env, state);
+          return json({ order });
+        }
+
+        return json({ error: "Админ-маршрут не найден" }, 404);
       }
 
-      return response({
-        error: "Route not found"
-      }, 404);
+      // --- STATIC ASSETS (index.html и прочие файлы) ---
+      if (env.ASSETS) {
+        return env.ASSETS.fetch(request);
+      }
 
-    } catch (error) {
-      return response({
-        error: error.message || "Internal server error"
-      }, 500);
+      return json({ error: "Маршрут не найден" }, 404);
+    } catch (err) {
+      return json({ error: err?.message || "Внутренняя ошибка сервера" }, 500);
     }
-  }
+  },
 };
