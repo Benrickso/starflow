@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>StarFlow</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+:root {
+    --bg: #090a10;
+    --card: #171721;
+    --card2: #22202e;
+    --text: #f5f2fa;
+    --muted: #a7a1b5;
+    --accent: #c5b4eb;
+    --border: #ffffff12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+}
+
+.app {
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 24px 18px 110px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 27px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #77708d, #292536);
+    font-size: 21px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 230px;
+    padding: 28px 23px;
+    border-radius: 24px;
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+
+    background:
+        radial-gradient(circle at 75% 20%, #a9a0c544, transparent 25%),
+        radial-gradient(ellipse at 70% 100%, #454052, transparent 50%),
+        linear-gradient(145deg, #252333, #10121c 70%, #101b25);
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    right: 24px;
+    bottom: 0;
+    font-size: 130px;
+    color: #d7cafa;
+    opacity: .16;
+    pointer-events: none;
+}
+
+.hero small {
+    color: #c1b9d1;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 1;
+    max-width: 330px;
+    font-size: 29px;
+    line-height: 1.2;
+    margin-top: 17px;
+}
+
+.hero p {
+    position: relative;
+    z-index: 1;
+    max-width: 270px;
+    color: #bbb5c9;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 13px;
+}
+
+/* SECTIONS */
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.section {
+    margin-top: 27px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category {
+    flex-shrink: 0;
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.category.active {
+    background: #393147;
+    color: white;
+    border-color: #b9a6e755;
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.product {
+    min-width: 0;
+    padding: 13px;
+    background: linear-gradient(150deg, #22212e, #14141d);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+}
+
+.product-art {
+    height: 105px;
+    border-radius: 13px;
+    margin-bottom: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    background:
+        radial-gradient(circle at 50% 45%, #a99acb44, transparent 45%),
+        linear-gradient(145deg, #333044, #171923);
+}
+
+.product h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.product p {
+    color: #9692a3;
+    font-size: 11px;
+    line-height: 1.5;
+    min-height: 34px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.price {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.buy {
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #17131e;
+    padding: 9px 12px;
+    font-weight: 750;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 25px 0;
+    line-height: 1.6;
+}
+
+.profile-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 23px;
+    margin-top: 18px;
+}
+
+.profile-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* NAVIGATION */
+
+.nav {
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    background: #101018ed;
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    padding: 13px 8px calc(13px + env(safe-area-inset-bottom));
+}
+
+.nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    color: #777487;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.nav button.active {
+    color: var(--accent);
+}
+
+.nav span {
+    font-size: 21px;
+}
+
+/* TABLET */
+
+@media (min-width: 600px) {
+    .app {
+        padding: 30px 28px 110px;
+    }
+
+    .hero {
+        min-height: 280px;
+        padding: 40px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        max-width: 470px;
+    }
+
+    .hero p {
+        font-size: 15px;
+        max-width: 360px;
+    }
+
+    .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .product {
+        padding: 18px;
+    }
+
+    .product-art {
+        height: 145px;
+        font-size: 48px;
+    }
+
+    .product h3 {
+        font-size: 16px;
+    }
+
+    .product p {
+        font-size: 13px;
+    }
+
+    .buy {
+        font-size: 12px;
+        padding: 11px 15px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .nav {
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(650px, calc(100% - 40px));
+        bottom: 18px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 15px;
+    }
+}
+
+/* DESKTOP */
+
+@media (min-width: 1024px) {
+    body {
+        background:
+            radial-gradient(ellipse at 50% 0%, #292337 0%, transparent 55%),
+            var(--bg);
+    }
+
+    .app {
+        padding: 35px 45px 90px;
+    }
+
+    .header {
+        margin-bottom: 38px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .hero {
+        min-height: 330px;
+        padding: 55px;
+        border-radius: 30px;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+        max-width: 570px;
+    }
+
+    .hero p {
+        font-size: 16px;
+        max-width: 420px;
+    }
+
+    .hero::after {
+        font-size: 190px;
+        right: 90px;
+        bottom: 10px;
+    }
+
+    .products {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .product {
+        padding: 20px;
+        border-radius: 22px;
+        transition: transform .2s, border-color .2s;
+    }
+
+    .product:hover {
+        transform: translateY(-5px);
+        border-color: #b7a5e866;
+    }
+
+    .product-art {
+        height: 175px;
+    }
+
+    .product h3 {
+        font-size: 17px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .category {
+        padding: 13px 20px;
+    }
+
+    .buy:hover {
+        opacity: .8;
+    }
+
+    .nav {
+        top: 0;
+        bottom: auto;
+        left: auto;
+        right: max(45px, calc((100% - 1160px) / 2));
+        transform: none;
+        width: auto;
+        background: transparent;
+        border: none;
+        backdrop-filter: none;
+        justify-content: flex-end;
+        gap: 30px;
+        padding: 38px 0;
+    }
+
+    .nav button {
+        font-size: 13px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .app {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .product-art {
+        height: 85px;
+    }
+
+    .product-bottom {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div class="logo">STAR<span>FLOW</span></div>
+        <div class="avatar">✦</div>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+
+        <section class="page active" id="home">
+
+            <div class="hero">
+                <small>WELCOME TO STARFLOW</small>
+                <h1>Твой цифровой мир начинается здесь</h1>
+                <p>Покупки, заказы и управление в одном месте.</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Категории</h2>
+
+                <div class="categories">
+                    <button class="category active" data-category="all">Все</button>
+                    <button class="category" data-category="digital">Цифровые товары</button>
+                    <button class="category" data-category="services">Услуги</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Популярное</h2>
+                <div class="products" id="products"></div>
+            </div>
+
+        </section>
+
+        <!-- CATALOG -->
+
+        <section class="page" id="catalog">
+            <h2 class="section-title">Каталог</h2>
+
+            <div class="categories">
+                <button class="category active" data-category="all">Все товары</button>
+                <button class="category" data-category="digital">Цифровые</button>
+                <button class="category" data-category="services">Услуги</button>
+            </div>
+
+            <div class="products section" id="catalog-products"></div>
+        </section>
+
+        <!-- ORDERS -->
+
+        <section class="page" id="orders">
+            <h2 class="section-title">Мои заказы</h2>
+            <div class="empty" id="orders-content">
+                Здесь будут отображаться твои покупки.
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+
+        <section class="page" id="profile">
+            <h2 class="section-title">Профиль</h2>
+
+            <div class="profile-card">
+                <h3 id="username">Пользователь StarFlow</h3>
+                <p id="user-id">Telegram ID: не определён</p>
+                <p>Добро пожаловать в StarFlow.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- BOTTOM NAV -->
+
+<nav class="nav">
+    <button class="active" data-page="home">
+        <span>⌂</span>Главная
+    </button>
+
+    <button data-page="catalog">
+        <span>▦</span>Каталог
+    </button>
+
+    <button data-page="orders">
+        <span>▤</span>Заказы
+    </button>
+
+    <button data-page="profile">
+        <span>♙</span>Профиль
+    </button>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+
+tg?.ready();
+tg?.expand();
+
+const user = tg?.initDataUnsafe?.user;
+
+if (user) {
+    document.getElementById("username").textContent =
+        user.first_name || "Пользователь";
+
+    document.getElementById("user-id").textContent =
+        "Telegram ID: " + user.id;
+}
+
+// ДЕМО-КАТАЛОГ
+// Позже товары будут загружаться из базы данных.
+
+const products = [
+    {
+        id: 1,
+        name: "Цифровой товар",
+        description: "Демонстрационная карточка товара",
+        price: 150,
+        category: "digital",
+        icon: "✦"
+    },
+    {
+        id: 2,
+        name: "Премиум услуга",
+        description: "Демонстрационная услуга магазина",
+        price: 250,
+        category: "services",
+        icon: "◇"
+    },
+    {
+        id: 3,
+        name: "Цифровой набор",
+        description: "Пример позиции каталога",
+        price: 300,
+        category: "digital",
+        icon: "✧"
+    },
+    {
+        id: 4,
+        name: "Дополнительная услуга",
+        description: "Ещё одна демонстрационная позиция",
+        price: 100,
+        category: "services",
+        icon: "☾"
+    }
+];
+
+function renderProducts(target, category = "all") {
+    const container = document.getElementById(target);
+
+    const filtered = products.filter(product =>
+        category === "all" || product.category === category
+    );
+
+    container.innerHTML = filtered.map(product => `
+        <article class="product">
+            <div class="product-art">${product.icon}</div>
+
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+
+            <div class="product-bottom">
+                <span class="price">${product.price} ⭐</span>
+
+                <button class="buy" onclick="openProduct(${product.id})">
+                    Открыть
+                </button>
+            </div>
+        </article>
+    `).join("");
+}
+
+function openProduct(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    const message = `${product.description}\nЦена: ${product.price} ⭐`;
+
+    if (tg) {
+        tg.showPopup({
+            title: product.name,
+            message,
+            buttons: [
+                {id: "cancel", type: "cancel", text: "Закрыть"},
+                {id: "buy", type: "default", text: "Продолжить"}
+            ]
+        }, (buttonId) => {
+            if (buttonId === "buy") {
+                tg.showAlert(
+                    "Оплата появится после подключения сервера."
+                );
+            }
+        });
+    } else {
+        alert(`${product.name}\n${message}`);
+    }
+}
+
+// NAVIGATION
+
+function switchPage(page) {
+    document.querySelectorAll(".page").forEach(element => {
+        element.classList.toggle("active", element.id === page);
+    });
+
+    document.querySelectorAll(".nav button").forEach(element => {
+        element.classList.toggle(
+            "active",
+            element.dataset.page === page
+        );
+    });
+}
+
+document.querySelectorAll(".nav button").forEach(button => {
+    button.addEventListener("click", () => {
+        switchPage(button.dataset.page);
+    });
+});
+
+// CATEGORY FILTERS
+
+document.querySelectorAll(".categories").forEach(group => {
+    group.querySelectorAll(".category").forEach(button => {
+        button.addEventListener("click", () => {
+            const category = button.dataset.category;
+
+            group.querySelectorAll(".category").forEach(item => {
+                item.classList.toggle("active", item === button);
+            });
+
+            const page = button.closest("#catalog")
+                ? "catalog-products"
+                : "products";
+
+            renderProducts(page, category);
+        });
+    });
+});
+
+// INITIAL RENDER
+
+renderProducts("products");
+renderProducts("catalog-products");
+
+</script>
+
+</body>
+</html>
